@@ -5,7 +5,7 @@ Below are some of the topics I want to gradually write about in the near future.
 
 # About Flex-Tasks
 
-  - [Overview](https://github.com/fmidue/flex-tasks/wiki/About/Overview)
+  - [Overview](https://github.com/fmidue/flex-tasks/wiki/Overview)
   - Structure
 
 # Quick Start
