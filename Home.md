@@ -5,14 +5,14 @@ Below are some of the topics I want to gradually write about in the near future.
 
 # About Flex-Tasks
 
-  - Overview
-  - Use cases
+  - [Overview](https://github.com/fmidue/flex-tasks/wiki/About/Overview)
+  - Structure
 
 # Quick Start
 
   - How to write tasks
   - Submitting a task to Autotool
-  - Employing the test-flex action on github
+  - Employing the test-flex action on GitHub
 
 # Interface and Concepts
 
@@ -25,6 +25,6 @@ Below are some of the topics I want to gradually write about in the near future.
   - How to work with the involved interfaces
   - Using convenience functions and data types provided by this library
   - Development workflow (local tests)
-  - Correctly deciding between interpolation and TaskData
+  - When to use interpolation for the feedback module
   - Writing your own parser or including an external one
   - Creating more customized input fields
