@@ -1,6 +1,6 @@
 
 Writing a Flex-Tasks configuration from scratch can feel daunting.
-It’s easier to start by editing an existing basic task instead.
+It’s easier to start by editing an existing file instead.
 You could either use the template shown on this page
 or an actual configuration currently used in Autotool.
 
@@ -14,7 +14,7 @@ This has been removed in this abbreviated version.
 You can find the full version [here](https://github.com/fmidue/flex-tasks/blob/main/flex-tasks/tasks/defaultConfig.flex) or as the default in Autotool, if you're interested.
 
 <details open>
-<summary>View task template</summary>
+<summary>Toggle task template view</summary>
 
 ```haskell
 
@@ -170,13 +170,13 @@ parseSubmission = parseWithOrReport formParser reportWithFieldNumber
 ```
 </details>
 
-# Ready to use Configurations in other Locations
+# Ready-to-Use Configurations in Other Locations
 
 There are a number of other Flex-Tasks configurations that are currently used for Autotool tasks.
 Feel free to use them as a basis for your own tasks.
 They can be found in the following repositories:
 
-## Logic Related:
+## Logic Related
 
   - [proplogic.flex (example for custom form; lengthy feedback)](https://github.com/fmidue/logic-tasks/blob/master/flex/proplogic.flex)
   - [composeFormula.flex (example for slightly tweaked existing task)](https://github.com/fmidue/logic-tasks/blob/master/flex/composeFormula.flex)
@@ -192,4 +192,8 @@ They can be found in the following repositories:
   - [Task35.flex (Example for single field list input)](https://git.uni-due.de/fmi/propa-aufgaben/-/tree/master/2025/Exercise09/tasks/Task35.flex)
   - [Task41.flex (very similar to the above)](https://git.uni-due.de/fmi/propa-aufgaben/-/tree/master/2025/Exercise10/tasks/Task41.flex)
 
-[← Previous: Basic Task Structure](TaskStructure)
+
+<div style="display: flex; justify-content: space-between;">
+  <a href="TaskStructure">← Previous: Basic Task Structure</a>
+  <a href="GettingStarted">Next: ??? →</a>
+</div>
