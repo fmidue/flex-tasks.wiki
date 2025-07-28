@@ -1,7 +1,7 @@
-Welcome to the flex-tasks wiki!
+Welcome to the Flex-Tasks wiki!
 
 This is still a work in progress.
-Below are some of the topics I want to gradually write about in the near future.
+Below are some of the topics I'm working on.
 
 # About Flex-Tasks
 
@@ -10,7 +10,7 @@ Below are some of the topics I want to gradually write about in the near future.
 
 # Quick Start
 
-  - How to write tasks
+  - Getting started on writing tasks
   - Submitting a task to Autotool
   - Employing the test-flex action on GitHub
 
