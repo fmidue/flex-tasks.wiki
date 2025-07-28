@@ -58,7 +58,7 @@ is evaluated to the following String:
  "This is interpreted as a verbatim String.\n" ++
  "  Line breaks and spaces are taken into account.\n" ++
  "We can also directly insert showable values, like 3108!\n" ++
- "String specific symbols also work without escaping \"\",\n" ++
+ "String symbols like \"\" work without escaping,\n" ++
  "but some symbols like # or \\ have special meanings in a QuasiQuoter."
 ```
 
