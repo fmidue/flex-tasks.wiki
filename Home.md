@@ -6,11 +6,11 @@ Below are some of the topics I'm working on.
 # About Flex-Tasks
 
   - [Overview](Overview)
-  - [Basic task structure](https://github.com/fmidue/flex-tasks/wiki/TaskStructure)
+  - [Basic task structure](TaskStructure)
 
 # Quick Start
 
-  - Getting started on writing tasks
+  - [Getting started on writing tasks](GettingStarted)
   - Submitting a task to Autotool
   - Employing the test-flex action on GitHub
 
