@@ -16,7 +16,7 @@ The following table illustrates each of the required modules, their respective m
 `Global` | - | Define shared types and functionality to use in other modules. |
 `TaskSettings` |  `validateSettings` | Define configuration constants; Validate selected constants. |
 `TaskData` | `getTask` | Generate distinct task values and matching input forms for each student; Partially precompute `Check`.|
-`Check` | `checkSyntax`, `checkSemantics` | Display student-specific feedback given a submission. |
+`Check` | `checkSyntax`, `checkSemantics` (names subject to change)| Display student-specific feedback given a submission. |
 `Description` | `description` | Display student-specific task descriptions. |
 `Parse` | `parseSubmission` | Read student submissions.
 
