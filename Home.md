@@ -5,7 +5,7 @@ Below are some of the topics I'm working on.
 
 # About Flex-Tasks
 
-  - [Overview](https://github.com/fmidue/flex-tasks/wiki/Overview)
+  - [Overview](About/Overview)
   - [Basic task structure](https://github.com/fmidue/flex-tasks/wiki/TaskStructure)
 
 # Quick Start

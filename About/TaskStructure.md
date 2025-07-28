@@ -62,4 +62,4 @@ is evaluated to the following String:
  "but some symbols like # or \\ have special meanings in a QuasiQuoter."
 ```
 
-<a><p align="left">[Previous: Overview](https://github.com/fmidue/flex-tasks/wiki/Overview)</p></a>
+<a><p align="left">[Previous: Overview](Overview)</p></a>
