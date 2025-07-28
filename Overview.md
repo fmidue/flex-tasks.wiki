@@ -28,4 +28,8 @@ Here are some scenarios where they could be more convenient:
 | Adding variations of existing tasks | Reuse functionality without writing the usual Autotool boilerplate. |
 | Being unfamiliar with or not having access to Autotool’s codebase | Design exercises via Flex-Tasks’ simplified interface. |
 
-<a><p align="right">[Next: Basic Task Structure](TaskStructure)</p></a>
+
+<div style="display: flex; justify-content: space-between;">
+  <a href="Home">Home ⏎</a>
+  <a href="TaskStructure">Next: Basic Task Structure →</a>
+</div>

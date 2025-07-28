@@ -62,4 +62,7 @@ is evaluated to the following String:
  "but some symbols like # or \\ have special meanings in a QuasiQuoter."
 ```
 
-<a><p align="left">[Previous: Overview](Overview)</p></a>
+<div style="display: flex; justify-content: space-between;">
+  <a href="Overview">← Previous: Overview</a>
+  <a href="GettingStarted">Next: Getting Started →</a>
+</div>
