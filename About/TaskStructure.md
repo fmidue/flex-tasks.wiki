@@ -54,7 +54,7 @@ but some symbols like \# or \\ have special meanings in a QuasiQuoter.
 |]
 ```
 
-This is evaluated to the following String:
+is evaluated to the following String:
 
 ```haskell
  "This is interpreted as a verbatim String.\n" ++
