@@ -61,5 +61,5 @@ This is evaluated to the following String:
  "  Line breaks and spaces are taken into account.\n" ++
  "We can also directly insert showable values, like 3108!\n" ++
  "String specific symbols also work without escaping \"\",\n" ++
- "but some symbols like # \\ have special meanings in a QuasiQuoter."
+ "but some symbols like # or \\ have special meanings in a QuasiQuoter."
 ```
