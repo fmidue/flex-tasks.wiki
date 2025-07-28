@@ -29,7 +29,4 @@ Here are some scenarios where they could be more convenient:
 | Being unfamiliar with or not having access to Autotool’s codebase | Design exercises via Flex-Tasks’ simplified interface. |
 
 
-<div style="display: flex; justify-content: space-between;">
-  <a href="Home">Home ⏎</a>
-  <a href="TaskStructure">Next: Basic Task Structure →</a>
-</div>
+[Back to Home ⏎](Home) | [Next: Basic Task Structure →](TaskStructure)
