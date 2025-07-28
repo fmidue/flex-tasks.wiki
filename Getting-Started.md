@@ -9,8 +9,8 @@ or an actual configuration currently used in Autotool.
 The following task template is a minimal functioning configuration you can directly paste into Autotool.
 The task itself is intentionally simple and a bit nonsensical,
 but it serves as a basic example of how to write a configuration.
-The template normally contains text commentary on each module.
-This has been removed in this abbreviated version.
+The template normally contains additional text commentary
+that has been removed in this abbreviated version.
 You can find the full version [here](https://github.com/fmidue/flex-tasks/blob/main/flex-tasks/tasks/defaultConfig.flex) or as the default in Autotool, if you're interested.
 
 <details open>
