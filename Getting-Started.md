@@ -174,7 +174,7 @@ parseSubmission = parseWithOrReport formParser reportWithFieldNumber
 
 There are a number of other Flex-Tasks configurations that are currently used for Autotool tasks.
 Feel free to use them as a basis for your own tasks.
-They can be found in the following repositories:
+They can be found in the following locations:
 
 ## Logic Related
 
