@@ -28,7 +28,7 @@ The modules themselves are written in standard Haskell syntax.
 The following diagram displays the mandatory fragments of a configuration in a more detailed manner than the previous table.
 It shows simplified type signatures for all the interfaces and illustrates how the modules relate structurally:
 
-![Task structure diagram](https://github.com/fmidue/flex-tasks/wiki/About/config_overview.png "Task Structure")
+![Task structure diagram](images/config_overview.png "Task Structure")
 
 
 ## Quasi-Quoting
