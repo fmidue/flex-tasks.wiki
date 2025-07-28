@@ -63,3 +63,5 @@ This is evaluated to the following String:
  "String specific symbols also work without escaping \"\",\n" ++
  "but some symbols like # or \\ have special meanings in a QuasiQuoter."
 ```
+
+<a><p align="left">[Previous: Overview](https://github.com/fmidue/flex-tasks/wiki/Overview)</p></a>

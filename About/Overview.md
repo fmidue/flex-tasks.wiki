@@ -28,4 +28,4 @@ Here are some scenarios where they could be more convenient:
 | Adding variations of existing tasks | Reuse functionality without writing the usual Autotool boilerplate. |
 | Being unfamiliar with or not having access to Autotool’s codebase | Design exercises via Flex-Tasks’ simplified interface. |
 
-
+<a><p align="right">[Next: Basic Task Structure](https://github.com/fmidue/flex-tasks/wiki/TaskStructure)</p></a>
