@@ -29,12 +29,12 @@ The modules themselves are written in standard Haskell syntax.
 The following diagram displays the mandatory fragments of a configuration in a more detailed manner than the previous table.
 It shows simplified type signatures for all the interfaces and illustrates how the modules relate structurally:
 
-![Task structure diagram](config_overview.png "Task Structure")
+![Task structure diagram](https://github.com/fmidue/flex-tasks/wiki/About/config_overview.png "Task Structure")
 
 
 ### Quasi-Quoting
 
-You can see in the diagram that the entire `Check` module is actually a simple String contained in `TaskData`.
+In the diagram, you can see that the entire `Check` module is actually a simple String contained inside `TaskData`.
 This allows for precomputing values ahead of time and embedding them into the code before the `Check` module gets interpreted.
 Flex‑Tasks uses Haskell’s `QuasiQuotes` extension to embed multi‑line strings directly into modules. This simplifies composing long Strings with indents and multiple variables.
 Quasi-quoted Strings are denoted by the construct `[i| SomeString |]`.
