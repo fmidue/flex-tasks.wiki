@@ -43,8 +43,7 @@ For example, this:
 
 ```haskell
 {-# language QuasiQuotes #-}
-```
-```plaintext
+
 [i|
 This is interpreted as a verbatim String.
   Line breaks and spaces are taken into account.
