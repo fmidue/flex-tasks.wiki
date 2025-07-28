@@ -1,3 +1,3 @@
 * [Home](https://github.com/fmidue/flex-tasks/wiki/Home)
-* [Some Page](https://github.com/fmidue/flex-tasks)
-  
+* About Flex-Tasks
+  + [Overview](https://github.com/fmidue/flex-tasks/wiki/Overview)
