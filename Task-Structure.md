@@ -62,4 +62,4 @@ is evaluated to the following String:
  "but some symbols like # or \\ have special meanings in a QuasiQuoter."
 ```
 
-[← Previous: Overview](Overview) | [Next: Getting Started →](GettingStarted)
+[← Previous: Overview](Overview) | [Next: Getting Started →](Getting-Started)

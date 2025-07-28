@@ -193,4 +193,4 @@ They can be found in the following repositories:
   - [Task41.flex (very similar to the above)](https://git.uni-due.de/fmi/propa-aufgaben/-/tree/master/2025/Exercise10/tasks/Task41.flex)
 
 
-[← Previous: Basic Task Structure](TaskStructure) | [Next: Getting Started →](GettingStarted)
+[← Previous: Basic Task Structure](Task-Structure) | [Next: Getting Started →](Getting-Started)

@@ -1,6 +1,6 @@
 - [Home](Home)
 - About Flex-Tasks
   + [Overview](Overview)
-  + [Task Structure](TaskStructure)
+  + [Task Structure](Task-Structure)
 - Quick Start
-  + [Getting Started](GettingStarted)
+  + [Getting Started](Getting-Started)
