@@ -1,0 +1,97 @@
+\documentclass[utf8,english]{article}
+\pagestyle{empty}
+\usepackage{tikz}
+\usepackage[framemethod=TikZ]{mdframed}
+\usetikzlibrary{shapes.geometric, arrows}
+\usetikzlibrary{positioning,arrows}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usetikzlibrary{tikzmark}
+\usepackage[skip=3pt]{caption}
+\usepackage{geometry}
+\geometry{margin=0.5cm}
+
+\newcommand{\rightup}{
+    \tikz[baseline={(0,0.1)}] \draw[->, thick, rounded corners=2pt] (0,0.18) -- (0.3,0.18) -- (0.3,0.5);
+}
+\newcommand{\rightdown}{
+    \tikz[baseline={(0,0.1)}] \draw[->, thick, rounded corners=2pt] (0,0.25) -- (0.3,0.25) -- (0.3,-0.07);
+}
+\newcommand{\leftdown}{
+    \tikz[baseline={(0,0.1)}] \draw[->, thick, rounded corners=2pt] (0,0.25) -- (-0.3,0.25) -- (-0.3,-0.07);
+}
+
+\begin{document}
+
+
+\tikzstyle{module} =
+  [ rectangle
+  , rounded corners % chktex 26
+  , minimum width=12.6cm % chktex 26
+  , minimum height=2cm % chktex 26
+  , draw=black % chktex 26
+  , align=left % chktex 26
+  ,text width=11.9cm % chktex 26
+  ]
+
+\begin{figure}
+\centering
+\begin{tikzpicture}
+  \node (configuration) [module, minimum width=13.2cm, minimum height=20.5cm] at (0,0.1) {};
+    \node [below right, inner sep=6.2pt] at (configuration.north west) {configuration.flex};
+  \coordinate (topmid) at (0,10);
+
+  \node (global) [module, below=of topmid, minimum height=2.2cm ] {
+      \vspace{2.5mm}
+      \\\color{gray}$<$shared types and functions$>$\color{black}
+      \\type Submission
+      \\type TaskData
+      };
+    \node [below right, inner sep=5pt] at (global.north west) {module Global};
+
+  \node (tasksettings) [module, below of=global, yshift=-1.5cm] {
+      \\\color{gray}$<$configuration constants and validator$>$\color{black}
+      \\validateSettings $\colon \colon$ Output
+      };
+    \node [below right, inner sep=5pt] at (tasksettings.north west) {module TaskSettings};
+
+  \node (taskdata) [module, below of=tasksettings, minimum height=8.8cm, yshift=-4.8cm] {
+    \vspace{3mm}
+    \\\color{gray}$<$Generate individualized task data, feedback functions and the input method based on a seed value$>$\color{black}
+    \\ getTask $\colon \colon$ Gen (TaskData, String, IO Form)
+    \vspace{2.5mm}
+    \\\color{gray}$<$Provide feedback functions as plaintext$>$\color{black}
+    \\ checkers $\colon \colon$ String
+    \\ checkers = $[$ i $|$
+    \vspace{4.5cm}
+    \\$|]$
+    };
+    \node [below right, inner sep=5pt] at (taskdata.north west) {module TaskData};
+  \node (check)
+    [module, below of=tasksettings, minimum width=12cm, minimum height=4cm, text width=11.4cm, yshift=-6.2cm] {
+      \\\color{gray}$<$Use task data, a file path for images and the submission for...$>$\color{black}
+      \vspace{2.5mm}
+      \\\color{gray}$<$immediately visible feedback$>$\color{black}
+      \\checkSyntax $\colon \colon$ FilePath $\rightarrow$ TaskData $\rightarrow$ Submission $\rightarrow$ Output
+      \vspace{2.5mm}
+      \\\color{gray}$<$feedback visible only after the task deadline and a score$>$\color{black}
+      \\checkSemantics $\colon \colon$ FilePath $\rightarrow$ TaskData $\rightarrow$ Submission $\rightarrow$ GradedOutput
+      };
+      \node [below right, inner sep=5pt] at (check.north west) {module Check};
+
+  \node (description) [module, below of=taskdata, yshift=-4.8cm] {
+      \\\color{gray}$<$Generate a task description with task data and a filepath for images$>$\color{black}
+      \\description $\colon \colon$ FilePath $\rightarrow$ TaskData $\rightarrow$ Output
+      };
+    \node [below right, inner sep=5pt] at (description.north west) {module Description};
+
+  \node (parse) [module, below of=description, yshift=-1.5cm, minimum height=2.2cm] {
+      \\\color{gray}$<$Parse submission into defined type and optionally preprocess result$>$\color{black}
+      \\parseSubmission $\colon \colon$ String $\rightarrow$ Prepared Submission
+      };
+    \node [below right, inner sep=5pt] at (parse.north west) {module Parse};
+\end{tikzpicture}
+\captionsetup{labelformat=empty}
+\caption{Originally provided by Katharina Braasch, edited by Patrick Ritzenfeld}
+\end{figure}
+
+\end{document}
