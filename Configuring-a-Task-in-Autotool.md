@@ -15,7 +15,7 @@ There are two main ways you can access Autotool:
 The Autotool repo is private, so you will need to get access from us first.
 
 
-## Testing Flex-Tasks on a local build
+## Testing Flex-Tasks on a Local Build
 
 Follow these steps on a local build to test a task:
 
