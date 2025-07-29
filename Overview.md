@@ -1,4 +1,3 @@
-# Overview
 
 Flex-Tasks provide a faster, more flexible method for creating exercises in our e-learning platform Autotool,
 removing the need to touch the core codebase for every new idea.

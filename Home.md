@@ -3,24 +3,24 @@ Welcome to the Flex-Tasks wiki!
 This is still a work in progress.
 Below are some of the topics I'm working on.
 
-# About Flex-Tasks
+## About Flex-Tasks
 
   - [Overview](Overview)
   - [Basic task structure](Task-Structure)
 
-# Quick Start
+## Quick Start
 
   - [Getting started on writing tasks](Getting-Started)
-  - Submitting a task to Autotool
+  - [Configuring a task in Autotool](Configuring-a-Task-in-Autotool)
   - Employing the test-flex action on GitHub
 
-# Interface and Concepts
+## Interface and Concepts
 
   - How Flex-Tasks work
   - How parts of the interface relate to each other
   - Limitations and oddities of the current library
 
-# Usage Guides and Recipes
+## Usage Guides and Recipes
 
   - How to work with the involved interfaces
   - Using convenience functions and data types provided by this library

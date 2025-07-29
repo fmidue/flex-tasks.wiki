@@ -4,7 +4,7 @@ Each fragment needs to define a specific required function or value that will be
 Aside from these mandatory functions and values, you are free to include arbitrary code in any of the modules.
 
 
-# Modules
+## Modules
 
 A configuration must always contain 5 fixed modules that are expected to contain a specific interface.
 It can optionally contain arbitrarily many additional modules afterwards.
@@ -20,7 +20,7 @@ The following table illustrates each of the required modules, their respective m
 `Parse` | `parseSubmission` | Read student submissions.
 
 
-# Configuration Structure and Syntax
+## Configuration Structure and Syntax
 
 A configuration is split into modules by lines of 3 or more consecutive equals signs (e.g., `===`).
 The modules themselves are written in standard Haskell syntax.
@@ -31,7 +31,7 @@ It shows simplified type signatures for all the interfaces and illustrates how t
 ![Task structure diagram](images/config_overview.png "Task Structure")
 
 
-## Quasi-Quoting
+### Quasi-Quoting
 
 In the diagram, you can see that the entire `Check` module is actually a simple String contained inside `TaskData`.
 This allows for precomputing values ahead of time and embedding them into the code before the `Check` module gets interpreted.

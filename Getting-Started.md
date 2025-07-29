@@ -4,7 +4,7 @@ It’s easier to start by editing an existing file instead.
 You could either use the template shown on this page
 or an actual configuration currently used in Autotool.
 
-# Task Template
+## Task Template
 
 The following task template is a minimal functioning configuration you can directly paste into Autotool.
 The task itself is intentionally simple and a bit nonsensical,
@@ -170,27 +170,27 @@ parseSubmission = parseWithOrReport formParser reportWithFieldNumber
 ```
 </details>
 
-# Ready-to-Use Configurations in Other Locations
+## Ready-to-Use Configurations in Other Locations
 
 There are a number of other Flex-Tasks configurations that are currently used for Autotool tasks.
 Feel free to use them as a basis for your own exercises.
 They can be found in the following locations:
 
-## Logic Related
+### Logic Related
 
   - [proplogic.flex (example for custom form; lengthy feedback)](https://github.com/fmidue/logic-tasks/blob/master/flex/proplogic.flex)
   - [composeFormula.flex (example for slightly tweaked existing task)](https://github.com/fmidue/logic-tasks/blob/master/flex/composeFormula.flex)
 
 
-## Term Validation
+### Term Validation
 
   - [TermsMined.flex (variation of existing task; checkbox input)](https://github.com/fmidue/term-tasks/blob/main/flex/TermsMined.flex)
 
-## IO Programs (fmidue private repo)
+### IO Programs (private repo)
 
   - [Task34.flex (Uses JavaScript to embed interactive elements)](https://git.uni-due.de/fmi/propa-aufgaben/-/tree/master/2025/Exercise09/tasks/Task34.flex)
   - [Task35.flex (Example for single field list input)](https://git.uni-due.de/fmi/propa-aufgaben/-/tree/master/2025/Exercise09/tasks/Task35.flex)
   - [Task41.flex (very similar to the above)](https://git.uni-due.de/fmi/propa-aufgaben/-/tree/master/2025/Exercise10/tasks/Task41.flex)
 
 
-[← Previous: Basic Task Structure](Task-Structure) | [Next: Getting Started →](Getting-Started)
+[← Previous: Basic Task Structure](Task-Structure) | [Next: Configuring a Task in Autotool →](Configuring-a-Task-in-Autotool)
