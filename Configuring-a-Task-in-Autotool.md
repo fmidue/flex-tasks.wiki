@@ -35,7 +35,7 @@ This works the same way but also lets you see detailed error messages.
 ## Testing Flex-Tasks on the Live Instance
 
 >**Disclaimer:**
-> A major downside of this method is that you won’t be able to see detailed error messages.
+> A major downside of this method is that you won’t be able to inspect error messages.
 > If something goes wrong, you’ll just see a generic server error.
 > As such, testing new tasks on the live server is not recommended.
 
