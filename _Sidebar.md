@@ -5,3 +5,4 @@
 - Quick Start
   + [Getting Started](Getting-Started)
   + [Configuring a Task in Autotool](Configuring-a-Task-in-Autotool)
+  + [Employing the Test Flex Action](Employing-the-Test-Flex-Action)

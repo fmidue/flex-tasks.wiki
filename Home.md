@@ -12,7 +12,7 @@ Below are some of the topics I'm working on.
 
   - [Getting started on writing tasks](Getting-Started)
   - [Configuring a task in Autotool](Configuring-a-Task-in-Autotool)
-  - Employing the test-flex action on GitHub
+  - [Employing the Test Flex Action](Employing-the-Test-Flex-Action)
 
 ## Interface and Concepts
 
