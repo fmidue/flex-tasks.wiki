@@ -8,3 +8,5 @@
   + [Employing the Test Flex Action](Employing-the-Test-Flex-Action)
 - In-depth Explanations
   + [How Flex Tasks Work](How-Flex-Tasks-Work)
+  + [OutputCapable](OutputCapable)
+  + [TaskSettings](TaskSettings)

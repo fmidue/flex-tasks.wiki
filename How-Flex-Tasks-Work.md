@@ -34,8 +34,7 @@ The files are created (or restored from cache) and loaded in four stages:
 
   1. **Student submits solution:** `Parse` and `Check` run to evaluate the submission and give feedback.
 
->
-> 💡 The `Global` module is loaded at every stage, along with any optional extra modules.
+> 💡 The `Global`, `TaskSettings` and any optional extra modules are loaded at every stage.
 >
 > 💡 `Check` is defined as a String value inside `TaskData`.
 > It’s stored in the task instance after `TaskData` runs
@@ -81,4 +80,4 @@ This method usually works fine, but it can trigger unexpected errors if certain 
 For details on those edge cases, see the in‑depth discussion on the TaskData page (does not exist yet).
 
 
-[← Previous: Employing the Test Flex Action](Employing-the-Test-Flex-Action) | [Next: ??? →](How-Flex-Tasks-Work)
+[← Previous: Employing the Test Flex Action](Employing-the-Test-Flex-Action) | [Next: OutputCapable →](OutputCapable)

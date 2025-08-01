@@ -17,7 +17,8 @@ Below are some of the topics I'm working on.
 ## In-depth Explanations
 
   - [How Flex-Tasks work](How-Flex-Tasks-Work)
-  - TaskSettings
+  - [OutputCapable](OutputCapable)
+  - [TaskSettings](TaskSettings)
   - TaskData
   - Check
   - Description
