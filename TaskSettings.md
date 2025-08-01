@@ -4,7 +4,7 @@ It also defines the `validateSettings` function,
 which uses the `OutputCapable` interface to check these settings.
 If any settings are invalid,
 `validateSettings` should abort with an error; otherwise it should succeed.
-For an introduction on `OutputCapable` see [OutputCapable](SomeLink).
+For an introduction on `OutputCapable` see [OutputCapable](OutputCapable).
 
 
 ## Example Module
