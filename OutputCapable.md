@@ -40,7 +40,7 @@ myOutput =
   text "This afterwards"
 ```
 
-This is fine, as long as you do not need the output of those individual actions.
+This is fine, as long as you do not need the result of those individual actions.
 But consider this example, where we calculate some partial score in each of the two steps and want to finally calculate a sum of these scores:
 
 ```haskell
