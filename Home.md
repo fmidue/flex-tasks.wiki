@@ -14,11 +14,14 @@ Below are some of the topics I'm working on.
   - [Configuring a task in Autotool](Configuring-a-Task-in-Autotool)
   - [Employing the Test Flex Action](Employing-the-Test-Flex-Action)
 
-## Interface and Concepts
+## In-depth Explanations
 
-  - How Flex-Tasks work
-  - How parts of the interface relate to each other
-  - Limitations and oddities of the current library
+  - [How Flex-Tasks work](How-Flex-Tasks-Work)
+  - TaskSettings
+  - TaskData
+  - Check
+  - Description
+  - Parse
 
 ## Usage Guides and Recipes
 

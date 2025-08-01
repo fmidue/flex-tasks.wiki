@@ -88,4 +88,4 @@ Simply add it at the end of the steps list.
 ```
 
 
-[← Previous: Configuring a Task in Autotool](Configuring-a-Task-in-Autotool) | [Next: ??? →](Employing-the-Test-Flex-Action)
+[← Previous: Configuring a Task in Autotool](Configuring-a-Task-in-Autotool) | [Next: How Flex Tasks Work →](How-Flex-Tasks-Work)
