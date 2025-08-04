@@ -28,7 +28,7 @@ import Control.OutputCapable.Blocks (
 import Global                           (Name)
 
 
--- Constants to be used throughout the file
+-- Constants to be used throughout the other modules
 emptyColumns, staticColumns, totalColumns, rows :: Int
 emptyColumns  = 13
 staticColumns = length [minBound .. maxBound :: Name]
