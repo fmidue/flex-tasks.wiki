@@ -1,16 +1,16 @@
 
-The `TaskSettings` module stores configuration constants available to all other modules.
-It also defines the `validateSettings` function,
-which uses the `OutputCapable` interface to check these settings.
-If any settings are invalid,
-`validateSettings` should abort with an error; otherwise it should succeed.
-For an introduction on `OutputCapable` see [OutputCapable](OutputCapable).
+The `TaskSettings` module defines configuration constants that are available to the rest of the task.
+
+It also declares a mandatory `validateSettings` value, constrained by `OutputCapable`, which verifies that the settings make sense.
+If something looks wrong, the function should abort; otherwise it should succeed quietly.
+
+For a quick overview of `OutputCapable`, see [OutputCapable](OutputCapable).
 
 
 ## Example Module
 
-Here’s a minimal `TaskSettings` module you can use as a blueprint for your own tasks.
-The settings are focused on configuring the size of a table input form.
+Below is a minimal `TaskSettings` module to use as a starting point.
+The example focuses on defining the dimensions of a table-based input form.
 
 ```haskell
 module TaskSettings where
@@ -56,15 +56,16 @@ validateSettings
   | otherwise = pure ()
 ```
 
-Most of the structure seen here can be copied for your own `TaskSettings`.
-Some things to note:
+In most cases, you can copy this structure with only minor changes.
+A few things to keep in mind:
 
   - **Constants defined here can be imported** as usual in the other code segments.
-    This module is always loaded, just like Global.
+    This module is always loaded, just like `Global`.
   - **Not every constant needs validation**. For example,
     `tableRequired` and `showSolution` are not checked
     because they can’t conflict with anything else.
   - **You can implement `validateSettings` however you like**.
     If there is nothing to check, simply define it as `pure ()` so it always succeeds.
+
 
 [← Previous: OutputCapable](OutputCapable) | [Next: ??? →](TaskSettings)
