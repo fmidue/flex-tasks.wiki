@@ -68,4 +68,4 @@ A few things to keep in mind:
     If there is nothing to check, simply define it as `pure ()` so it always succeeds.
 
 
-[← Previous: OutputCapable](OutputCapable) | [Next: ??? →](TaskSettings)
+[← Previous: OutputCapable](OutputCapable) | [Next: TaskData →](TaskData)
