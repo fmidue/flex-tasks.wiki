@@ -19,7 +19,7 @@ Below are some of the topics I'm working on.
   - [How Flex-Tasks work](How-Flex-Tasks-Work)
   - [OutputCapable](OutputCapable)
   - [TaskSettings](TaskSettings)
-  - TaskData
+  - [TaskData](TaskData)
   - Check
   - Description
   - Parse
