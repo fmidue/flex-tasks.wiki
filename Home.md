@@ -20,7 +20,7 @@ Below are some of the topics I'm working on.
 - [OutputCapable](OutputCapable)
 - [TaskSettings](TaskSettings)
 - [TaskData](TaskData)
-- Check
+- [Check](Check)
 - Description
 - Parse
 

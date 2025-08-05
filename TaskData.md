@@ -133,4 +133,4 @@ would instead render as two inputs next to each other:
 ![Horizontally aligned inputs](images/example_hor.png)
 
 
-[← Previous: TaskSettings](TaskSettings) | [Next: ??? →](TaskData)
+[← Previous: TaskSettings](TaskSettings) | [Next: Check →](Check)
