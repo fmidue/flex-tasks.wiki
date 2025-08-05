@@ -149,4 +149,4 @@ checkSemantics path solution submission = do
 ```
 
 
-[← Previous: TaskData](TaskData) | [Next: ??? →](Check)
+[← Previous: TaskData](TaskData) | [Next: Description →](Description)

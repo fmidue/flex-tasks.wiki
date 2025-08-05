@@ -21,7 +21,7 @@ Below are some of the topics I'm working on.
 - [TaskSettings](TaskSettings)
 - [TaskData](TaskData)
 - [Check](Check)
-- Description
+- [Description](Description)
 - Parse
 
 ## Usage Guides and Recipes
