@@ -22,7 +22,7 @@ Below are some of the topics I'm working on.
 - [TaskData](TaskData)
 - [Check](Check)
 - [Description](Description)
-- Parse
+- [Parse](Parse)
 
 ## Usage Guides and Recipes
 
