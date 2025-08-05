@@ -65,8 +65,8 @@ As a general rule, this is helpful in three situations:
 | Function call on something concrete (not depending on `TaskData`) | Compute it once and reuse file across all students | If everything needed is already inside `TaskData` or easy to move there |
 | Function call involving `TaskData` or values depending on it | Pre-compute to reduce wait time for feedback | If the computation is heavy or slow |
 
-> 💡 **In Scenario 3, each student ends up with their own version of the `Check` module in the cache directory** (assuming the task instance is unique).
-> That’s not a problem in itself, but it does mean the file can’t be shared between students.
+> 💡 **In Scenario 3, each student ends up with their own version of the `Check` module in the cache directory (assuming the task instance is unique).**
+> **That’s not a problem in itself, but it does mean the file can’t be shared between students.**
 
 
 ### Interpolation Examples
