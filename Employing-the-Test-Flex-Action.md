@@ -7,6 +7,7 @@ This repo contains a test script ([check it out here](https://github.com/fmidue/
 to make the development process a bit nicer,
 though it still requires a good bit of setup to get running.
 
+
 ## Test Flex Action Overview
 
 The Test Flex action runs the test script (and sets up the environment for it) automatically in Continuous Integration.
@@ -17,9 +18,9 @@ to keep your task configurations as neat and clean as possible.
 
 The action will leave a comment containing report files on the triggering commit if issues are detected using
 
-  - **HLint:** style hints
-  - **Customized GHCi session:** tests the task against expected interfaces
-  - **Custom script:** scans the `Check` module for optimization opportunities
+- **HLint:** style hints
+- **Customized GHCi session:** tests the task against expected interfaces
+- **Custom script:** scans the `Check` module for optimization opportunities
 
 
 ## Example Workflow
@@ -52,18 +53,18 @@ jobs:
 
 Some things of note here:
 
-  - The prior `actions/checkout` step is mandatory.
-    This is not included in the action itself to enable preprocessing steps, if necessary.
+- The prior `actions/checkout` step is mandatory.
+  This is not included in the action itself to enable preprocessing steps, if necessary.
 
-  - The ALL‑CAPS placeholders (e.g. `TASK_LOCATION`) must be replaced with actual file paths.
+- The ALL‑CAPS placeholders (e.g. `TASK_LOCATION`) must be replaced with actual file paths.
 
-  - The workflow is normally triggered by a `repository_dispatch` event (usually from the Haskell CI).
-    This prevents it from running if the repository fails to compile.
-    This event has to be fired by another workflow.
-    See the next section for a copy-pastable example.
+- The workflow is normally triggered by a `repository_dispatch` event (usually from the Haskell CI).
+  This prevents it from running if the repository fails to compile.
+  This event has to be fired by another workflow.
+  See the next section for a copy-pastable example.
 
-  - For detailed explanations of the parameters shown here (and optional ones),
-    please see the [README](https://github.com/fmidue/flex-tasks/blob/main/.github/actions/test-flex/README.md) of the action.
+- For detailed explanations of the parameters shown here (and optional ones),
+  please see the [README](https://github.com/fmidue/flex-tasks/blob/main/.github/actions/test-flex/README.md) of the action.
 
 
 ## Triggering a Dispatch Event

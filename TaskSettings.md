@@ -59,13 +59,13 @@ validateSettings
 In most cases, you can copy this structure with only minor changes.
 A few things to keep in mind:
 
-  - **Constants defined here can be imported** as usual in the other code segments.
-    This module is always loaded, just like `Global`.
-  - **Not every constant needs validation**. For example,
-    `tableRequired` and `showSolution` are not checked
-    because they can’t conflict with anything else.
-  - **You can implement `validateSettings` however you like**.
-    If there is nothing to check, simply define it as `pure ()` so it always succeeds.
+- **Constants defined here can be imported** as usual in the other code segments.
+  This module is always loaded, just like `Global`.
+- **Not every constant needs validation**. For example,
+  `tableRequired` and `showSolution` are not checked
+  because they can’t conflict with anything else.
+- **You can implement `validateSettings` however you like**.
+  If there is nothing to check, simply define it as `pure ()` so it always succeeds.
 
 
 [← Previous: OutputCapable](OutputCapable) | [Next: TaskData →](TaskData)

@@ -9,7 +9,7 @@ You may also want to confirm that your configuration actually works in Autotool,
 
 There are two main ways you can access Autotool:
 
-  1. We run an instance permanently [here](https://autotool.fmi.uni-due.de/).
+  1. We run a [permanent instance](https://autotool.fmi.uni-due.de/).
   1. You can pull our [Autotool repo](https://git.uni-due.de/fmi/autotool-dev) and build it yourself (instructions in the README), then locally work with your copy.
 
 The Autotool repo is private, so you will need to get access from us first.
@@ -48,7 +48,8 @@ If you still want to do this, here are the steps:
   1. Choose any template and continue.
   1. Paste your task and confirm.
   1. An instance will be created for you to interact with.
-  >**⚠️ Important: Do not actually finalize creation of the task.**
+
+>**⚠️ Important: Do not actually finalize creation of the task.**
 
 This method only works if you have at least a `tutor` access level on the server (otherwise you will not be authorized to create new tasks).
 

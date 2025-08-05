@@ -11,7 +11,7 @@ The task itself is intentionally simple and a bit nonsensical,
 but it serves as a basic example of how to write a configuration.
 The template normally contains additional text commentary
 that has been removed in this abbreviated version.
-You can find the full version [here](https://github.com/fmidue/flex-tasks/blob/main/flex-tasks/tasks/defaultConfig.flex) or as the default in Autotool, if you're interested.
+You can take a look at [the full version](https://github.com/fmidue/flex-tasks/blob/main/flex-tasks/tasks/defaultConfig.flex) (also the default in Autotool), if you're interested.
 
 <details open>
 <summary>Toggle task template view</summary>
@@ -168,6 +168,7 @@ parseSubmission = parseWithOrReport formParser reportWithFieldNumber
 
 
 ```
+
 </details>
 
 ## Ready-to-Use Configurations in Other Locations
@@ -178,19 +179,19 @@ They can be found in the following locations:
 
 ### Logic Related
 
-  - [proplogic.flex (example for custom form; lengthy feedback)](https://github.com/fmidue/logic-tasks/blob/master/flex/proplogic.flex)
-  - [composeFormula.flex (example for slightly tweaked existing task)](https://github.com/fmidue/logic-tasks/blob/master/flex/composeFormula.flex)
+- [proplogic.flex (example for custom form; lengthy feedback)](https://github.com/fmidue/logic-tasks/blob/master/flex/proplogic.flex)
+- [composeFormula.flex (example for slightly tweaked existing task)](https://github.com/fmidue/logic-tasks/blob/master/flex/composeFormula.flex)
 
 
 ### Term Validation
 
-  - [TermsMined.flex (variation of existing task; checkbox input)](https://github.com/fmidue/term-tasks/blob/main/flex/TermsMined.flex)
+- [TermsMined.flex (variation of existing task; checkbox input)](https://github.com/fmidue/term-tasks/blob/main/flex/TermsMined.flex)
 
 ### IO Programs (private repo)
 
-  - [Task34.flex (Uses JavaScript to embed interactive elements)](https://git.uni-due.de/fmi/propa-aufgaben/-/tree/master/2025/Exercise09/tasks/Task34.flex)
-  - [Task35.flex (Example for single field list input)](https://git.uni-due.de/fmi/propa-aufgaben/-/tree/master/2025/Exercise09/tasks/Task35.flex)
-  - [Task41.flex (very similar to the above)](https://git.uni-due.de/fmi/propa-aufgaben/-/tree/master/2025/Exercise10/tasks/Task41.flex)
+- [Task34.flex (Uses JavaScript to embed interactive elements)](https://git.uni-due.de/fmi/propa-aufgaben/-/tree/master/2025/Exercise09/tasks/Task34.flex)
+- [Task35.flex (Example for single field list input)](https://git.uni-due.de/fmi/propa-aufgaben/-/tree/master/2025/Exercise09/tasks/Task35.flex)
+- [Task41.flex (very similar to the above)](https://git.uni-due.de/fmi/propa-aufgaben/-/tree/master/2025/Exercise10/tasks/Task41.flex)
 
 
 [← Previous: Basic Task Structure](Task-Structure) | [Next: Configuring a Task in Autotool →](Configuring-a-Task-in-Autotool)

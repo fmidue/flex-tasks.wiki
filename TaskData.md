@@ -7,9 +7,9 @@ Its required interface is the `getTask` definition, which encapsulates generatin
 
 That includes:
 
-  - `TaskData` value (the type is usually defined in `Global`)
-  - The finalized `Check` module (as a string)
-  - The input form
+- `TaskData` value (the type is usually defined in `Global`)
+- The finalized `Check` module (as a string)
+- The input form
 
 
 ### `TaskData` value
@@ -80,12 +80,12 @@ formify
 
 Let's unpack the unfamiliar types here:
 
-  - Types instancing `Formify` can be turned into forms.
+- Types instancing `Formify` can be turned into forms.
     All basic types are already instances of this class.
-  - `FieldInfo` is a Flex-Tasks data type carrying information about what kind of form should be rendered.
+- `FieldInfo` is a Flex-Tasks data type carrying information about what kind of form should be rendered.
     A nested list is used here to also convey positioning information, i.e. how to lay out the form components.
-  - `Widget` is a representation of an input form.
-  - `Rendered` is another Flex-Tasks data type.
+- `Widget` is a representation of an input form.
+- `Rendered` is another Flex-Tasks data type.
     It is the context input forms are composed in.
 
 ### Example Call

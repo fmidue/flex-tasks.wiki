@@ -10,24 +10,23 @@ You can check out the code in the [output-blocks repo](https://github.com/fmidue
 
 This works because both:
 
-  - the concrete output type (e.g. HTML, plaintext, LaTeX)
+- the concrete output type (e.g. HTML, plaintext, LaTeX)
 
-  - the execution context (`IO`, `Maybe`, etc.)
+- the execution context (`IO`, `Maybe`, etc.)
 
 remain abstract until rendering. This design enables:
 
-  - Separating structure from appearance.
-  - Reusing the same output functions across different contexts.
-  - Swapping and adding renderers with minimal effort.
-
+- Separating structure from appearance.
+- Reusing the same output functions across different contexts.
+- Swapping and adding renderers with minimal effort.
 
 
 ## Key Types
 
 To express output using `OutputCapable`, you’ll need two key result types:
 
-  - `LangM`: Output with no score
-  - `Rated`: Output that includes a score
+- `LangM`: Output with no score
+- `Rated`: Output that includes a score
 
 Both types are parameterized by the execution context (e.g. `LangM IO`, `Rated Maybe`).
 Rather than fixing this parameter, use a type variable constrained by `OutputCapable`.
@@ -118,8 +117,8 @@ myOutput = do
 
 You can stop the output prematurely by using:
 
-  - `refuse`: aborts unconditionally
-  - `assertion`: aborts conditionally
+- `refuse`: aborts unconditionally
+- `assertion`: aborts conditionally
 
 These halt the output early and suppress any score entirely.
 This is different from assigning a score of 0:
