@@ -1,6 +1,6 @@
 
 This module’s interface must include the functions `checkSyntax` and `checkSemantics`.
-These are used to provide feedback on student submissions through `OutputCapable`.
+These are used to provide feedback on student submissions via `OutputCapable`.
 
 
 ## Module Format
@@ -61,7 +61,7 @@ As a general rule, this is helpful in three situations:
 
 | Scenario | Reason | Applicable When |
 |---|---|---|
-| Constant from `TaskSettings` | Use the value directly rather than calling the definition | Always |
+| Constant from `TaskSettings` | Use the value directly rather than referencing the definition | Always |
 | Function call on something concrete (not depending on `TaskData`) | Compute it once and reuse file across all students | If everything needed is already inside `TaskData` or easy to move there |
 | Function call involving `TaskData` or values depending on it | Pre-compute to reduce wait time for feedback | If the computation is heavy or slow |
 
@@ -71,7 +71,8 @@ As a general rule, this is helpful in three situations:
 
 ### Interpolation Examples
 
-Here’s a quick example for each of the three cases outlined above, along with how to escape special symbols:
+Here’s a quick example for each of the three scenarios outlined above, along with how to escape special symbols.
+First, `check` defined inside the `TaskData` module:
 
 ```haskell
 {-# language QuasiQuotes #-}
@@ -116,10 +117,35 @@ checkSyntax _ solution submission = do
 
 checkSemantics :: OutputCapable m => FilePath -> TaskData -> Submission -> Rated m
 checkSemantics path solution submission = do
-  when #{someTaskSetting} $ assertion $ text "some configurable check (Scenario 1)"
-  let score = calcScore (map (\\x -> sqrt $ x^2 +1) mySharedValue) submission -- escape backslashes
+  when #{someTaskSetting} someExtraCheck -- configurable check (Scenario 1)
+  let score = calcScore (map (\\x -> sqrt $ x^2 + 1) mySharedValue) submission -- escape backslashes
   pure score
 |]
+```
+
+And this is how it looks once written to file (with concrete values chosen arbitrarily):
+
+```haskell
+{-# language ApplicativeDo #-} -- escape hash symbols
+
+module Check where
+
+
+mySharedValue :: [Int]
+mySharedValue = [1,-876,3,45691,...] -- Own definition if used multiple times (Scenario 2)
+
+
+checkSyntax :: OutputCapable m => FilePath -> TaskData -> Submission -> LangM m
+checkSyntax _ solution submission = do
+  assertion False $ text "precomputed and inserted (Scenario 3)"
+  assertion $ doSomething mySharedValue submission
+  pure ()
+
+checkSemantics :: OutputCapable m => FilePath -> TaskData -> Submission -> Rated m
+checkSemantics path solution submission = do
+  when True someExtraCheck -- configurable check (Scenario 1)
+  let score = calcScore (map (\x -> sqrt $ x^2 + 1) mySharedValue) submission -- escape backslashes
+  pure score
 ```
 
 
