@@ -34,11 +34,10 @@ The files are created (or restored from cache) and loaded in four stages:
 
   1. **Student submits solution:** `Parse` and `Check` run to evaluate the submission and give feedback.
 
-> 💡 The `Global`, `TaskSettings` and any optional extra modules are loaded at every stage.
+> 💡 **The `Global`, `TaskSettings` and any optional extra modules are loaded at every stage.**
 >
-> 💡 `Check` is defined as a String value inside `TaskData`.
-> It’s stored in the task instance after `TaskData` runs
-> but isn’t written to disk until step 4.
+> 💡 **`Check` is defined as a String value inside `TaskData`.**
+> **It’s stored in the task instance after `TaskData` runs but isn’t written to disk until step 4.**
 
 ## How Submissions Are Stored
 
@@ -54,15 +53,15 @@ Here’s what happens behind the scenes:
 Most of the time, Flex‑Tasks handles this automatically.
 Only if you create custom input forms will you need to ensure the correct parameter names are provided.
 
-> 💡 Submissions are parsed from this encoded String.
-> Flex‑Tasks can also automatically generate a parser for you in the vast majority of cases.
+> 💡 **Submissions are parsed from this encoded String.**
+> **Flex‑Tasks can also automatically generate a parser for you in the vast majority of cases.**
 
 You can find more information on this topic on these pages:
 
 - Custom Forms (does not exist yet)
 - Custom Parsers (does not exist yet)
 
-## How TaskData Values Are Stored
+## How `TaskData` Values Are Stored
 
 The `TaskData` module’s interface generates a `TaskData` value, a data type defined in `Global`.
 This value represents an individual student’s task instance and is passed to `Description` and `Check` to produce personalized output.
@@ -72,9 +71,9 @@ If we stored it directly in Autotool’s own task instance data type, Autotool w
 
 ### Current Approach
 
-  - The `TaskData` value is converted into a String instead of being stored directly.
+- The `TaskData` value is converted into a String instead of being stored directly.
 
-  - Later, that String is inserted verbatim into calls to `Description` and `Check`.
+- Later, that String is inserted verbatim into calls to `Description` and `Check`.
 
 This method usually works fine, but it can trigger unexpected errors if certain conditions aren’t met.
 For details on those edge cases, see the in‑depth discussion on the TaskData page (does not exist yet).

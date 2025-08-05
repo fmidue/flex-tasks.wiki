@@ -79,8 +79,8 @@ myOutput = do
 
 > 💡 **Why `pure ()`?**
 >
-> In Applicative do-notation, a final pure is required to wrap the result.
-> Otherwise, the compiler can’t infer whether the block is `Applicative` or `Monad`.
+> **In Applicative do-notation, a final pure is required to wrap the result.**
+> **Otherwise, the compiler can’t infer whether the block is `Applicative` or `Monad`.**
 
 In the second example, using `ApplicativeDo` simplifies things a lot.
 We no longer need brackets, and each step is indented on the same level.
@@ -124,7 +124,7 @@ These halt the output early and suppress any score entirely.
 This is different from assigning a score of 0:
 No score is returned at all, signalling an abort.
 
-> ⚠️ Don’t use them in task descriptions, only in feedback.
+> ⚠️ **Don’t use them in task descriptions, only in feedback.**
 
 
 ## Example Output
