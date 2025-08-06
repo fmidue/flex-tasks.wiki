@@ -48,7 +48,7 @@ In that case, you can simply forward the `Check` String as is, without it being 
 The input form is also part of the generation context.
 This lets form labels, or even their structure, adapt to the generated task.
 For instance, you might want to vary the number of input fields based on the task data.
-The `IO ([Text], HtmlDict)` type contains the form's HTML code translated to Autotool's supported languages and a list of POST parameters.
+The `IO ([Text], HtmlDict)` type contains a list of POST parameters and the form's HTML code translated to Autotool's supported languages.
 
 
 ## Writing the Generator
