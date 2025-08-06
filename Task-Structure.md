@@ -1,14 +1,14 @@
 
 A Flex-Tasks configuration consists of multiple distinct Haskell modules.
-Each fragment needs to define a specific required function or value that will be executed at runtime to obtain the necessary components for Autotool’s task interface.
-Aside from these mandatory functions and values, you are free to include arbitrary code in any of the modules.
+Each module needs to define a specific required function or value that will be executed at runtime to obtain the necessary components for Autotool’s task interface.
+Aside from these mandatory functions and values, you're free to include arbitrary code in any of the modules.
 
 
 ## Modules
 
-A configuration must always contain 5 fixed modules that are expected to contain a specific interface.
-It can optionally contain arbitrarily many additional modules afterwards.
-The following table illustrates each of the required modules, their respective mandatory function or value, and what each is used for:
+A configuration must always contain five fixed modules that are expected to contain a specific interface.
+It can optionally contain any number of additional modules afterwards.
+The table below lists each required module, the mandatory function or value it must contain, and its role in the configuration:
 
 | Required Module | Interface | Use |
 |-----------------|-----------|-----|
@@ -17,16 +17,16 @@ The following table illustrates each of the required modules, their respective m
 `TaskData` | `getTask` | Generate distinct task values and matching input forms for each student; Partially precompute `Check`.|
 `Check` | `checkSyntax`, `checkSemantics` (names subject to change)| Display student-specific feedback given a submission. |
 `Description` | `description` | Display student-specific task descriptions. |
-`Parse` | `parseSubmission` | Read student submissions.
+`Parse` | `parseSubmission` | Read student submissions. |
 
 
 ## Configuration Structure and Syntax
 
-A configuration is split into modules by lines of 3 or more consecutive equals signs (e.g., `===`).
+A configuration is split into modules by lines of three or more consecutive equals signs (e.g., `===`).
 The modules themselves are written in standard Haskell syntax.
 
 The following diagram displays the mandatory fragments of a configuration in a more detailed manner than the previous table.
-It shows simplified type signatures for all the interfaces and illustrates how the modules relate structurally:
+It shows simplified type signatures for all interfaces and illustrates how the modules relate structurally:
 
 ![Task structure diagram](images/config_overview.png "Task Structure")
 
@@ -36,7 +36,7 @@ It shows simplified type signatures for all the interfaces and illustrates how t
 In the diagram, you can see that the entire `Check` module is actually a simple String contained inside `TaskData`.
 This allows for precomputing values ahead of time and embedding them into the code before the `Check` module gets interpreted.
 Flex‑Tasks uses Haskell’s `QuasiQuotes` extension to embed multi‑line strings directly into modules. This simplifies composing long Strings with indents and multiple variables.
-Quasi-quoted Strings are denoted by the construct `[i| SomeString |]`.
+Quasi-quoted Strings are written using the `[i| ... |]` syntax.
 
 For example, this:
 
@@ -48,7 +48,7 @@ This is interpreted as a verbatim String.
   Line breaks and spaces are taken into account.
 We can also directly insert showable values, like #{84*37}!
 String symbols like "" work without escaping,
-but some symbols like \# or \\ have special meanings in a QuasiQuoter.
+but some symbols like \# or \\ have special meanings in a quasi-quoter.
 |]
 ```
 

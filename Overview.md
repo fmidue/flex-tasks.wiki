@@ -1,11 +1,11 @@
 
-Flex-Tasks provide a faster, more flexible method for creating exercises in our e-learning platform Autotool,
+Flex-Tasks provides a faster, more flexible method for creating exercises in our e-learning platform Autotool,
 removing the need to touch the core codebase for every new idea.
 
 
 ## Goal
 
-Normally, tasks have to be added to Autotool's code directly, implementing some task interface in the process.
+Normally, tasks must be added directly to Autotool’s code by implementing a task interface.
 Flex-Tasks instead let you define tasks through a configuration file,
 which is interpreted at runtime to create an exercise.
 
@@ -25,7 +25,7 @@ Here are some scenarios where they could be more convenient:
 | ---- | --------- |
 | Prototyping completely new tasks | See changes right away instead of recompiling Autotool each time. |
 | Adding variations of existing tasks | Reuse functionality without writing the usual Autotool boilerplate. |
-| Being unfamiliar with or not having access to Autotool’s codebase | Design exercises via Flex-Tasks’ simplified interface. |
+| Working without access to Autotool’s codebase | Design exercises via Flex-Tasks’ simplified interface. |
 
 
 [Back to Home ⏎](Home) | [Next: Basic Task Structure →](Task-Structure)

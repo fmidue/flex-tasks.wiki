@@ -1,18 +1,18 @@
-
-While working on a task configuration you'll want to test it in Autotool at some point.
-Most Flex‑Tasks functionality can be tested on its own (more on that later). However, certain aspects, such as the overall style of the output,
-can only be fully inspected in Autotool.
-You may also want to confirm that your configuration actually works in Autotool, not just locally.
+While working on a task configuration, you’ll want to test it in Autotool at some point.
+Most Flex‑Tasks functionality can be tested in isolation (more on that later).
+However, certain aspects, such as the overall output style,
+can only be fully inspected inside Autotool.
+You’ll also want to confirm that your configuration actually works in Autotool, not just locally.
 
 
 ## Accessing Autotool
 
 There are two main ways you can access Autotool:
 
-  1. We run a [permanent instance](https://autotool.fmi.uni-due.de/).
   1. You can pull our [Autotool repo](https://git.uni-due.de/fmi/autotool-dev) and build it yourself (instructions in the README), then locally work with your copy.
+  1. We run a [permanent instance](https://autotool.fmi.uni-due.de/).
 
-The Autotool repo is private, so you will need to get access from us first.
+The Autotool repo is private, so you'll need to request access first.
 
 
 ## Testing Flex-Tasks on a Local Build
@@ -40,7 +40,7 @@ This works the same way but also lets you see detailed error messages.
 
 If you still want to do this, here are the steps:
 
-  1. Navigate into some lecture (or create a new one first).
+  1. Navigate into an existing lecture (or create a new one first).
   1. Hover **Lecture** in the navigation at the top of the screen.
   1. Select **Create task** in the popup menu.
   1. Select **Flex → Flex-Flex** in the task tree.
@@ -50,7 +50,7 @@ If you still want to do this, here are the steps:
 
 >**⚠️ Important: Do not actually finalize creation of the task.**
 
-This method only works if you have at least a `tutor` access level on the server (otherwise you will not be authorized to create new tasks).
+This method only works if you have at least `tutor` access level on the server (otherwise you will not be authorized to create new tasks).
 
 
 [← Previous: Getting Started](Getting-Started) | [Next: Employing the Test Flex Action →](Employing-the-Test-Flex-Action)
