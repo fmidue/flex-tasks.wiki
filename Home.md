@@ -1,7 +1,9 @@
 Welcome to the Flex-Tasks wiki!
 
-This is still a work in progress.
-Below are some of the topics I'm working on.
+This is still a work in progress,
+but you can find some completed pages covering the basics below.
+The more advanced topics are still under construction.
+
 
 ## About Flex-Tasks
 
@@ -26,9 +28,8 @@ Below are some of the topics I'm working on.
 
 ## Usage Guides and Recipes
 
-- How to work with the involved interfaces
 - Using convenience functions and data types provided by this library
 - Development workflow (local tests)
-- When to use interpolation for the feedback module
+- Advanced interpolation in the feedback module
 - Writing your own parser or including an external one
-- Creating more customized input fields
+- Creating customized input fields
