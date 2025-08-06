@@ -172,7 +172,7 @@ module Check where
 |]
 ```
 
-> 💡 **`getFormData` turns the input form into the representation used for the generator.**
+> 💡 **`getFormData` turns the input form into the representation used by the generator.**
 
 
 [← Previous: TaskSettings](TaskSettings) | [Next: Check →](Check)
