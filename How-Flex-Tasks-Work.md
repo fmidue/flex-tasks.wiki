@@ -76,7 +76,7 @@ If we stored it directly in Autotool’s own task instance data type, Autotool w
 - Later, that String is inserted verbatim into calls to `Description` and `Check`.
 
 This method usually works fine, but it can trigger unexpected errors if certain conditions aren’t met.
-For details on those edge cases, see the in‑depth discussion on the TaskData page (does not exist yet).
+For details on those edge cases, see the in‑depth discussion on [TaskData](TaskData#taskdata-value).
 
 
 [← Previous: Employing the Test Flex Action](Employing-the-Test-Flex-Action) | [Next: OutputCapable →](OutputCapable)

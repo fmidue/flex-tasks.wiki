@@ -1,24 +1,35 @@
 
 The `TaskData` module defines how an individual task instance is created for each student, based on a pseudorandom seed.
-Its required interface is the `getTask` definition, which encapsulates generating a unique task setup.
+Its required interface is the `getTask` definition,
+which generates a unique task setup.
 
 
 ## Generated Data
 
-That includes:
+The mandatory function has the following type signature:
 
-- `TaskData` value (the type is usually defined in `Global`)
-- The finalized `Check` module (as a string)
-- The input form
-
+```haskell
+getTask :: Gen (
+  TaskData,             -- defined in Global
+  String,               -- the Check module
+  IO (HtmlDict, [Text]) -- the input form
+  )
+```
 
 ### `TaskData` value
 
 The `TaskData` value captures what makes each task instance unique.
 For example, a randomly generated formula in a logic task.
+Both the task description and feedback functions will later use this value to construct individualized output for each student.
 
-Both the task description and feedback will later access this value and use it to construct individual output for each student.
-
+> ⚠️ All components of the `TaskData` type currently need to satisfy two conditions (recursively):
+>
+> - They need to derive `Data` from [Data.Data](https://hackage.haskell.org/package/base-4.21.0.0/docs/Data-Data.html#t:Data) (see linked section for instructions).
+> - All constructors need to be exposed.
+>
+> This is due to how `TaskData` is stored in the Autotool instance as described in [How Flex-Tasks Work](How-Flex-Tasks-Work#how-taskdata-values-are-stored)
+>
+> 🔮 This restriction is planned to be lifted in future releases.
 
 ### The `Check` module
 
@@ -37,6 +48,7 @@ In that case, you can simply forward the `Check` String as is, without it being 
 The input form is also part of the generation context.
 This lets form labels, or even their structure, adapt to the generated task.
 For instance, you might want to vary the number of input fields based on the task data.
+The `IO (HtmlDict, [Text])` type contains the form's HTML code translated to Autotool's supported languages and a list of POST parameters.
 
 
 ## Writing the Generator
@@ -59,7 +71,7 @@ taskDataGen = do
   int1 <- chooseInt (1,10)                -- from range
   int2 <- elements [-20,5,90]             -- one of several
   boolean <- chooseAny                    -- any possible value
-  string <- choose ('A','Z') `vectorOf` 5 -- list of 5 values from 'A' to 'Z'
+  string <- vectorOf 5 $ choose ('A','Z') -- list of 5 values from 'A' to 'Z'
   pure (int1,int2,boolean,string)
 ```
 
@@ -67,7 +79,7 @@ taskDataGen = do
 ## Automated Form Generation
 
 Flex-Tasks can automatically derive input forms from types, helping reduce boilerplate.
-The recommended interface is given in the function `formify`.
+The recommended interface for this is the function `formify`.
 This function has the following type signature:
 
 ```haskell
@@ -106,7 +118,8 @@ Note that the inline type signature for Nothing is required, otherwise the compi
 
 ### Laying Out Form Components
 
-The second parameter of `formify` controls layout: each inner list defines a row of inputs, with fields placed side by side. Rows stack vertically in order.
+The second parameter of `formify` controls layout: each inner list defines a row of inputs, with fields placed side by side.
+Rows stack vertically in order from top to bottom.
 
 This
 
@@ -116,7 +129,7 @@ formify
   [[single "Product"], [single "Sum"]]
 ```
 
-would render as two inputs below each other:
+would render as two inputs, one below the other:
 
 ![Vertically aligned inputs](images/example_vert.png)
 
@@ -131,6 +144,35 @@ formify
 would instead render as two inputs next to each other:
 
 ![Horizontally aligned inputs](images/example_hor.png)
+
+
+## Putting it all Together
+
+Now, we're ready to assemble the required function.
+We can combine what we learned in the previous sections to write the final generator. Let's use the ingredients already shown on this page as examples:
+
+```haskell
+{-# language QuasiQuotes #-}
+
+getTask :: Gen (TaskData, String, IO (HtmlDict, [Text]))
+getTask = do
+  taskData <- taskDataGen
+  let myForm = formify (Nothing :: Maybe (Int,Int)) [[single "Product", single "Sum"]]
+  pure (taskData, check, getFormData myForm)
+
+
+taskDataGen :: Gen TaskData
+taskDataGen = ...
+
+check :: String
+check = [i|
+
+module Check where
+...
+|]
+```
+
+> 💡 **`getFormData` turns the input form into the representation used for the generator.**
 
 
 [← Previous: TaskSettings](TaskSettings) | [Next: Check →](Check)
