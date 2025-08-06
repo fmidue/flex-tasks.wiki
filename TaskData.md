@@ -12,7 +12,7 @@ The mandatory function has the following type signature:
 getTask :: Gen (
   TaskData,             -- defined in Global
   String,               -- the Check module
-  IO (HtmlDict, [Text]) -- the input form
+  IO ([Text], HtmlDict) -- the input form
   )
 ```
 
@@ -48,7 +48,7 @@ In that case, you can simply forward the `Check` String as is, without it being 
 The input form is also part of the generation context.
 This lets form labels, or even their structure, adapt to the generated task.
 For instance, you might want to vary the number of input fields based on the task data.
-The `IO (HtmlDict, [Text])` type contains the form's HTML code translated to Autotool's supported languages and a list of POST parameters.
+The `IO ([Text], HtmlDict)` type contains the form's HTML code translated to Autotool's supported languages and a list of POST parameters.
 
 
 ## Writing the Generator
@@ -154,7 +154,7 @@ We can combine what we learned in the previous sections to write the final gener
 ```haskell
 {-# language QuasiQuotes #-}
 
-getTask :: Gen (TaskData, String, IO (HtmlDict, [Text]))
+getTask :: Gen (TaskData, String, IO ([Text], HtmlDict))
 getTask = do
   taskData <- taskDataGen
   let myForm = formify (Nothing :: Maybe (Int,Int)) [[single "Product", single "Sum"]]
