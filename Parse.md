@@ -26,7 +26,8 @@ Let's break them down:
   `LangM'` can return any type.
   The types are thus defined: `type LangM m = LangM' m ()` and `type Rated m = LangM' m Rational`.
 
-What's the reason for this weird type signature?
+### What's the Reason for this Weird Type Signature?
+
 The `LangM'` part is easier to explain:
 We want to parse the submission, but maybe something goes wrong.
 In case we cannot parse what a student sent in, a `ParseError` would happen.
@@ -37,8 +38,10 @@ So instead we run the parser inside the usual output blocks context and chain th
 This means we need to embed the parsed value as a result
 and that is only possible by using `LangM'` directly, since the other two type synonyms have a fixed result type.
 Now we can use the usual building blocks to display something more sophisticated if a `ParseError` occurs.
+
 This also reduces the amount of duplicate work we have to do.
-If we just forwarded a `ParseError` to both `checkSyntax` and `checkSemantics`, then we would also have the usual building blocks to use there, but we would need to deal with processing that error two times separately.
+We could just forward the `ParseError` to both `checkSyntax` and `checkSemantics`, then we would also have the usual building blocks to use there.
+But we would need to deal with processing that error two times separately.
 When embedding the value, we only need to deal with it once.
 
 The `ReportT` part is a bit more obscure.
@@ -75,7 +78,7 @@ myIntegerParser = do
   pure $ read $
     case mNegation of
       Nothing -> number
-      Just _  -> '-' : number
+      Just neg  -> neg : number
 ```
 
 You can define your own parser like this, but in most cases that won’t be necessary.
@@ -104,8 +107,8 @@ For the second part, [Flex-Tasks](https://fmidue.github.io/flex-tasks/) provides
 Most of the time, you’ll want to use one of the following:
 
 ```haskell
---Will display an error with information on which input field caused the problem.
-parseWithOrReport formParser reportWithFieldNumber
+-- Will display an error with information on which input field caused the problem.
+parseSubmission = parseWithOrReport formParser reportWithFieldNumber
 
 {-
 Takes just the parser and assumes nothing can go wrong.
@@ -113,7 +116,7 @@ Will fail if input can't be parsed.
 This can be used if the submission cannot possibly cause an error,
 e.g. with checkbox inputs.
 -}
-parseInfallibly parser
+parseSubmission = parseInfallibly formParser
 ```
 
 
