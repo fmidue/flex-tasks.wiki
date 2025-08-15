@@ -9,7 +9,7 @@ which generates a unique task setup.
 The mandatory function has the following type signature:
 
 ```haskell
-getTask :: Gen (
+getTask :: MonadRandom m => m (
   TaskData,             -- defined in Global
   String,               -- the Check module
   IO ([Text], HtmlDict) -- the input form
@@ -53,13 +53,31 @@ The `IO ([Text], HtmlDict)` type contains a list of POST parameters and the form
 
 ## Writing the Generator
 
-Flex-Tasks uses the `QuickCheck` library's `Gen` monad to generate the `TaskData` value.
-`QuickCheck` provides a [wide range of functions](https://hackage.haskell.org/package/QuickCheck-2.15.0.1/docs/Test-QuickCheck-Gen.html) for generating basic types.
-You can combine them to produce more complex values.
+Flex-Tasks applies a [`MonadRandom`](https://hackage.haskell.org/package/MonadRandom) constraint to the generating data type.
+This keeps the interface compatible with a wider range of generation processes than if a specific type were used.
+The `MonadRandom` class has a minimal interface and the library provides few convenience functions.
+It is fine to use directly if you only need random numbers or to select an element from a list, for example:
 
-### Example
+```haskell
+import Control.Monad.Random (MonadRandom(..), uniform)
 
-Here's a simple example that combines several primitives to generate a 4-tuple of values.
+example :: MonadRandom m => m (Int,Double,String)
+example = do
+  someInt <- getRandomR (1,10)          -- from range
+  someDouble <- getRandom               -- any possible value (between 0 and 1)
+  randomChoice <- uniform ["1","2","3"] -- one of several
+  pure (intInRange, someDouble, randomChoice)
+```
+
+But for something more sophisticated it can become a bit of a hassle.
+
+### `QuickCheck`
+
+The `QuickCheck` library's `Gen` monad is an alternative for generating a `TaskData` value.
+`QuickCheck` provides a [wider range of supporting functions](https://hackage.haskell.org/package/QuickCheck-2.15.0.1/docs/Test-QuickCheck-Gen.html) than `MonadRandom`,
+making `Gen` more convenient for complex generators.
+`Gen` values can be defined in the same style as `MonadRandom`.
+Here's a simple example that combines several primitives to generate a 4-tuple of values:
 
 ```haskell
 import Test.QuickCheck.Gen
@@ -73,6 +91,16 @@ taskDataGen = do
   boolean <- chooseAny                    -- any possible value
   string <- vectorOf 5 $ choose ('A','Z') -- list of 5 values from 'A' to 'Z'
   pure (int1,int2,boolean,string)
+```
+
+Since Gen is not an instance of `MonadRandom`, you'll need to convert it to the interface afterwards.
+Flex-Tasks provides a function `fromGen :: MonadRandom m => Gen a -> m a` for this:
+
+```haskell
+import FlexTask.GenUtil (fromGen)
+
+toFlexInterface :: MonadRandom m => m TaskData
+toFlexInterface = fromGen taskDataGen
 ```
 
 
@@ -154,9 +182,9 @@ We can combine what we learned in the previous sections to write the final gener
 ```haskell
 {-# language QuasiQuotes #-}
 
-getTask :: Gen (TaskData, String, IO ([Text], HtmlDict))
+getTask :: MonadRandom m => m (TaskData, String, IO ([Text], HtmlDict))
 getTask = do
-  taskData <- taskDataGen
+  taskData <- fromGen taskDataGen
   let myForm = formify (Nothing :: Maybe (Int,Int)) [[single "Product", single "Sum"]]
   pure (taskData, check, getFormData myForm)
 

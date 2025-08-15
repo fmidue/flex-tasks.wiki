@@ -87,7 +87,7 @@ import TaskSettings (someTaskSetting)
 .
 .
 
-getTask :: Gen (TaskData, String, IO (HtmlDict, [Text]))
+getTask :: MonadRandom m => m (TaskData, String, IO (HtmlDict, [Text]))
 getTask = do
   ...
   pure (tData, check theValue, getFormData form)
