@@ -45,9 +45,11 @@ module TaskData (getTask) where
 
 
 import FlexTask.FormUtil       (getFormData)
+import FlexTask.GenUtil        (fromGen)
 import FlexTask.Generic.Form
 import FlexTask.Types          (HtmlDict)
 import FlexTask.YesodConfig    (Rendered, Widget)
+import Control.Monad.Random    (MonadRandom)
 import Data.String.Interpolate (i)
 import Data.Text               (Text)
 import Test.QuickCheck.Gen
@@ -67,9 +69,10 @@ instance RenderMessage a Label where
   renderMessage _ _        Sum     = "Sum"
 
 
-getTask :: Gen (TaskData, String, IO ([Text],HtmlDict))
+getTask :: MonadRandom m => m (TaskData, String, IO ([Text],HtmlDict))
 getTask = do
-    numbers@(n1,n2,n3) <- (,,) <$> intInRange <*> intInRange <*> intInRange
+    numbers@(n1,n2,n3) <- fromGen $ (,,) <$>
+      intInRange <*> intInRange <*> intInRange
     let checkData = (product [n1,n2,n3], sum [n1,n2,n3])
     pure ((numbers, checkData), checkers, getFormData form)
   where
