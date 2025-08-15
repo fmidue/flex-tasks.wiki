@@ -70,9 +70,8 @@ instance RenderMessage a Label where
 
 
 getTask :: MonadRandom m => m (TaskData, String, IO ([Text],HtmlDict))
-getTask = do
-    numbers@(n1,n2,n3) <- fromGen $ (,,) <$>
-      intInRange <*> intInRange <*> intInRange
+getTask = fromGen $ do
+    numbers@(n1,n2,n3) <- (,,) <$> intInRange <*> intInRange <*> intInRange
     let checkData = (product [n1,n2,n3], sum [n1,n2,n3])
     pure ((numbers, checkData), checkers, getFormData form)
   where
