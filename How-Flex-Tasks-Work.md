@@ -73,10 +73,9 @@ If we stored it directly in Autotool’s own task instance data type, Autotool w
 
 - The `TaskData` value is converted into a String instead of being stored directly.
 
-- Later, that String is inserted verbatim into calls to `Description` and `Check`.
+- Later, that String is generically read back into a value and inserted into calls to `Description` and `Check`.
 
-This method usually works fine, but it can trigger unexpected errors if certain conditions aren’t met.
-For details on those edge cases, see the in‑depth discussion on [TaskData](TaskData#taskdata-value).
+For more details, see the in‑depth discussion on [TaskData](TaskData#taskdata-value).
 
 
 [← Previous: Employing the Test Flex Action](Employing-the-Test-Flex-Action) | [Next: OutputCapable →](OutputCapable)

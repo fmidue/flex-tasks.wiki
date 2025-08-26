@@ -22,14 +22,10 @@ The `TaskData` value captures what makes each task instance unique.
 For example, a randomly generated formula in a logic task.
 Both the task description and feedback functions will later use this value to construct individualized output for each student.
 
-> ⚠️ All components of the `TaskData` type currently need to satisfy two conditions (recursively):
+> ⚠️ All components of the `TaskData` type need to derive `Data`
+> from [Data.Data](https://hackage.haskell.org/package/base-4.21.0.0/docs/Data-Data.html#t:Data) (see linked section for instructions).
 >
-> - They need to derive `Data` from [Data.Data](https://hackage.haskell.org/package/base-4.21.0.0/docs/Data-Data.html#t:Data) (see linked section for instructions).
-> - All constructors need to be exposed.
->
-> This is due to how `TaskData` is stored in the Autotool instance as described in [How Flex-Tasks Work](How-Flex-Tasks-Work#how-taskdata-values-are-stored)
->
-> 🔮 This restriction is planned to be lifted in future releases.
+> This is due to how `TaskData` is stored and accessed in the Autotool instance as described in [How Flex-Tasks Work](How-Flex-Tasks-Work#how-taskdata-values-are-stored)
 
 ### The `Check` module
 
