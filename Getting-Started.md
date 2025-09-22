@@ -44,14 +44,11 @@ validateSettings = pure ()
 module TaskData (getTask) where
 
 
-import FlexTask.FormUtil       (getFormData)
 import FlexTask.GenUtil        (fromGen)
 import FlexTask.Generic.Form
-import FlexTask.Types          (HtmlDict)
 import FlexTask.YesodConfig    (Rendered, Widget)
 import Control.Monad.Random    (MonadRandom)
 import Data.String.Interpolate (i)
-import Data.Text               (Text)
 import Test.QuickCheck.Gen
 import Yesod                   (RenderMessage(..), fieldSettingsLabel)
 
@@ -69,11 +66,11 @@ instance RenderMessage a Label where
   renderMessage _ _        Sum     = "Sum"
 
 
-getTask :: MonadRandom m => m (TaskData, String, IO ([Text],HtmlDict))
+getTask :: MonadRandom m => m (TaskData, String, Rendered Widget)
 getTask = fromGen $ do
     numbers@(n1,n2,n3) <- (,,) <$> intInRange <*> intInRange <*> intInRange
     let checkData = (product [n1,n2,n3], sum [n1,n2,n3])
-    pure ((numbers, checkData), checkers, getFormData form)
+    pure ((numbers, checkData), checkers, form)
   where
     intInRange = chooseInt (1,6)
 
