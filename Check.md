@@ -87,10 +87,10 @@ import TaskSettings (someTaskSetting)
 .
 .
 
-getTask :: MonadRandom m => m (TaskData, String, IO (HtmlDict, [Text]))
+getTask :: MonadRandom m => m (TaskData, String, Rendered Widget)
 getTask = do
   ...
-  pure (tData, check theValue, getFormData form)
+  pure (tData, check theValue, form)
 
 
 sameForEveryStudent :: [Int]
