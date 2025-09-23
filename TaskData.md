@@ -12,7 +12,7 @@ The mandatory function has the following type signature:
 getTask :: MonadRandom m => m (
   TaskData,             -- defined in Global
   String,               -- the Check module
-  IO ([Text], HtmlDict) -- the input form
+  Rendered Widget       -- the input form
   )
 ```
 
@@ -44,7 +44,7 @@ In that case, you can simply forward the `Check` String as is, without it being 
 The input form is also part of the generation context.
 This lets form labels, or even their structure, adapt to the generated task.
 For instance, you might want to vary the number of input fields based on the task data.
-The `IO ([Text], HtmlDict)` type contains a list of POST parameters and the form's HTML code translated to Autotool's supported languages.
+The `Rendered Widget` type contains information on POST parameters and the form's HTML, with labels translated to Autotool's supported languages.
 
 
 ## Writing the Generator
@@ -178,11 +178,11 @@ We can combine what we learned in the previous sections to write the final gener
 ```haskell
 {-# language QuasiQuotes #-}
 
-getTask :: MonadRandom m => m (TaskData, String, IO ([Text], HtmlDict))
+getTask :: MonadRandom m => m (TaskData, String, Rendered Widget)
 getTask = do
   taskData <- fromGen taskDataGen
   let myForm = formify (Nothing :: Maybe (Int,Int)) [[single "Product", single "Sum"]]
-  pure (taskData, check, getFormData myForm)
+  pure (taskData, check, myForm)
 
 
 taskDataGen :: Gen TaskData
