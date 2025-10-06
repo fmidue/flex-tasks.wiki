@@ -36,11 +36,15 @@
 \begin{figure}
 \centering
 \begin{tikzpicture}
-  \node (configuration) [module, minimum width=13.2cm, minimum height=20.5cm] at (0,0.1) {};
+  \node (configuration) [module, minimum width=13.2cm, minimum height=21.2cm] at (0,0.1) {};
     \node [below right, inner sep=6.2pt] at (configuration.north west) {configuration.flex};
-  \coordinate (topmid) at (0,10);
+  \coordinate (topmid) at (0,11);
 
-  \node (global) [module, below=of topmid, minimum height=2.2cm ] {
+  \node (taskname) [module, below=of topmid, minimum height=0.65cm, yshift=-8.5 ] {
+        };
+      \node [below right, inner sep=5pt] at (taskname.north west) {taskName $\colon \colon$ Identifier};
+
+  \node (global) [module, below of=taskname, minimum height=2.2cm, yshift=-0.85cm ] {
       \vspace{2.5mm}
       \\\color{gray}$<$shared types and functions$>$\color{black}
       \\type Submission
