@@ -20,6 +20,13 @@ The table below lists each required module, the mandatory function or value it m
 `Parse` | `parseSubmission` | Read student submissions. |
 
 
+## Task Identifier
+
+Each task can be given a name in a separate, optional section of the configuration.
+If provided, this identifier is used for Autotool's internal caching,
+decreasing the risk of overlap between two independent tasks.
+
+
 ## Configuration Structure and Syntax
 
 A configuration is split into modules by lines of three or more consecutive equals signs (e.g., `===`).

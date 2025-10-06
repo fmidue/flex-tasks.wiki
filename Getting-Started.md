@@ -18,6 +18,9 @@ You can have a look at [the full version](https://github.com/fmidue/flex-tasks/b
 
 ```haskell
 
+taskName: DefaultConfig
+=============================================
+
 module Global where
 
 
