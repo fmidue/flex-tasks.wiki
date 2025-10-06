@@ -23,9 +23,9 @@ The table below lists each required module, the mandatory function or value it m
 ## Task Identifier
 
 Each task can be given a name in a separate, optional section of the configuration.
-If provided, this identifier is used for Autotool's internal caching,
+If provided, this identifier is used as a file path for Autotool's internal caching,
 decreasing the risk of overlap between two independent tasks.
-
+The task will use a shared global cache if the section is omitted.
 
 ## Configuration Structure and Syntax
 
