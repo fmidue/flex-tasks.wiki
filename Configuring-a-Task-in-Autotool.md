@@ -12,8 +12,6 @@ There are two main ways you can access Autotool:
   1. You can pull our [Autotool repo](https://git.uni-due.de/fmi/autotool-dev) and build it yourself (instructions in the README), then locally work with your copy.
   1. We run a [permanent instance](https://autotool.fmi.uni-due.de/).
 
-The Autotool repo is private, so you'll need to request access first.
-
 
 ## Testing Flex-Tasks on a Local Build
 
