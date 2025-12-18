@@ -20,7 +20,7 @@ When working with quasi quotation, there are two symbols you’ll need to escape
 
 | Symbol | QQ Meaning | Code Use Case |
 |---|---|---|
-| Backslash (/) | Escape Character | Lambda Functions |
+| Backslash (\) | Escape Character | Lambda Functions |
 | Hash (#) | Interpolation Operator | Pragmas (Extensions, GHC Options)|
 
 If you forget, you’ll run into a confusing error:
