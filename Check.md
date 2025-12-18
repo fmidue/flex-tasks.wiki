@@ -18,7 +18,7 @@ We strongly recommend using quasi quotation here, as described in [Task Structur
 
 When working with quasi quotation, there are two symbols you’ll need to escape:
 
-| Symbol | QQ Meaning | Code Use Case |
+| Symbol | Meaning | Code Use Case |
 |---|---|---|
 | Backslash (\\) | Escape Character | Lambda Functions |
 | Hash (#) | Interpolation Operator | Pragmas (Extensions, GHC Options)|
