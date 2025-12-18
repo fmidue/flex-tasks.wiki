@@ -3,7 +3,7 @@ Developing tasks directly in Autotool’s web interface can be cumbersome:
 it only shows the first error encountered, leaving further problems hidden.
 It also lacks the usual amenities of a dedicated editor, such as syntax highlighting or live warnings.
 
-This repo contains a [test script](https://github.com/fmidue/flex-tasks/blob/main/flex-tasks/tasks/README.md) to locally test and lint Flex-Tasks configurations
+This repo contains a [test script](https://github.com/fmidue/flex-tasks/tree/main/test-flex-action/components) to locally test and lint Flex-Tasks configurations
 to make the development process a bit nicer,
 though it still requires a good bit of setup to get running.
 
