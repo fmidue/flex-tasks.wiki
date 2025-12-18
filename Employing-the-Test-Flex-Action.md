@@ -64,7 +64,7 @@ Some things of note here:
   See the next section for a copy-pastable example.
 
 - For detailed explanations of the parameters shown here (and optional ones),
-  please see the [README](https://github.com/fmidue/flex-tasks/blob/main/.github/actions/test-flex/README.md) of the action.
+  please see the [README](https://github.com/fmidue/flex-tasks/blob/main/test-flex-action/README.md) of the action.
 
 
 ## Triggering a Dispatch Event
