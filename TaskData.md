@@ -99,6 +99,37 @@ toFlexInterface :: MonadRandom m => m TaskData
 toFlexInterface = fromGen taskDataGen
 ```
 
+### Additional type constraints
+
+You can add more constraints on type variable `m`. This will sometimes be necessary if you are trying to reuse code from our existing tasks.
+Our library [autotool-capabilities](https://github.com/fmidue/autotool-capabilities) offers a set of `MonadCapabilities` that can be used for a variety of effects, e.g. caching files or employing external programs.
+
+For example, let's say we want to use an instance generating function that requires access to Graphviz. That function will then carry a constraint `MonadGraphviz m => ...` where functions of that type class allow for communicating with a local Graphviz installation.
+
+This constraint is then also neccessary in the generator's type signature:
+
+```haskell
+import Capabilities.Graphviz (MonadGraphviz)
+import Control.Monad.Random (MonadRandom)
+
+withConstraint :: (MonadRandom m, MonadGraphviz m) => m ...
+withConstraint = do
+  result <- functionCallingGraphviz
+  ...
+```
+
+Here is a full list of extra constraints you can use on the generator:
+
+#### From `autotool-capabilities`
+
+- MonadAlloy
+- MonadDiagrams
+- MonadGraphviz
+
+#### From `Control.Monad.Catch`
+
+- MonadCatch
+- MonadThrow
 
 ## Automated Form Generation
 
