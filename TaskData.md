@@ -122,14 +122,14 @@ Here is a full list of extra constraints you can use on the generator:
 
 #### From `autotool-capabilities`
 
-- MonadAlloy
-- MonadDiagrams
-- MonadGraphviz
+- `MonadAlloy`
+- `MonadDiagrams`
+- `MonadGraphviz`
 
 #### From `Control.Monad.Catch`
 
-- MonadCatch
-- MonadThrow
+- `MonadCatch`
+- `MonadThrow`
 
 ## Automated Form Generation
 
