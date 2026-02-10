@@ -18,7 +18,7 @@ As before, the `FilePath` argument can be used to cache images or files, but can
 
 ### Available capabilities
 
-You may add more constraints on `m`, just as explained in [TaskData](TaskData#writing-the-generator).
+You may add more constraints on `m`, just as explained in [TaskData](TaskData#additional-type-constraints).
 Here's the full list of options:
 
 - `MonadDiagrams`
