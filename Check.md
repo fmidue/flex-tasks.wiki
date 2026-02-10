@@ -53,6 +53,17 @@ It’s shown either after the deadline or right away, depending on how the task 
 It also returns a score, which may contribute to the final grade (again, depending on the settings).
 > 💡 **`checkSemantics` only runs if `checkSyntax` doesn’t abort.**
 
+### Available capabilities
+
+You may add more constraints on `m`, just as explained in [TaskData](TaskData#additional-type-constraints).
+Here's the full list of options:
+
+- `MonadDiagrams`
+- `MonadGraphviz`
+- `MonadCache`
+- `MonadLatexSvg`
+- `MonadWriteFile` (deprecated; try using `MonadCache` instead)
+
 
 ## What to Interpolate?
 

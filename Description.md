@@ -16,6 +16,16 @@ You'll string together output blocks to build a coherent task description.
 Avoid using aborting functions entirely.
 As before, the `FilePath` argument can be used to cache images or files, but can be ignored if unnecessary.
 
+### Available capabilities
+
+You may add more constraints on `m`, just as explained in [TaskData](TaskData#additional-type-constraints).
+Here's the full list of options:
+
+- `MonadDiagrams`
+- `MonadGraphviz`
+- `MonadCache`
+- `MonadLatexSvg`
+- `MonadWriteFile` (deprecated; try using `MonadCache` instead)
 
 ### Example
 
