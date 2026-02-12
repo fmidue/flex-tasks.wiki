@@ -33,7 +33,7 @@ It’s the kind of thing that can really trip you up.
 Your `Check` module needs to define the following functions:
 
 ```haskell
-checkSyntax :: OutputCapable m => FilePath -> TaskData -> Submission -> LangM m
+checkSyntax :: OutputCapable m => TaskData -> Submission -> LangM m
 
 checkSemantics :: OutputCapable m => FilePath -> TaskData -> Submission -> Rated m
 ```
@@ -55,7 +55,7 @@ It also returns a score, which may contribute to the final grade (again, dependi
 
 ### Available capabilities
 
-You may add more constraints on `m`, just as explained in [TaskData](TaskData#additional-type-constraints).
+You may add more constraints on `m` in `checkSemantics`, just as explained in [TaskData](TaskData#additional-type-constraints).
 Here's the full list of options:
 
 - `MonadDiagrams`
@@ -63,6 +63,8 @@ Here's the full list of options:
 - `MonadCache`
 - `MonadLatexSvg`
 - `MonadWriteFile` (deprecated; try using `MonadCache` instead)
+
+`checkSyntax` does not support any of type classes from `autotool-capabilities`.
 
 
 ## What to Interpolate?
