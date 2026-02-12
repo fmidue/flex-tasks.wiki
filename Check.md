@@ -55,8 +55,11 @@ It also returns a score, which may contribute to the final grade (again, dependi
 
 ### Available capabilities
 
-You may add more constraints on `m` in `checkSemantics`, just as explained in [TaskData](TaskData#additional-type-constraints).
-Here's the full list of options:
+You may add more constraints on `m`, just as explained in [TaskData](TaskData#additional-type-constraints).
+
+Both functions can add an `Alternative` constraint (required for [some output-blocks functions](https://github.com/fmidue/output-blocks/blob/main/output-blocks/src/Control/OutputCapable/Blocks.hs#L449-L471)).
+
+These constraints are additionally available for `checkSemantics`:
 
 - `MonadDiagrams`
 - `MonadGraphviz`
@@ -64,7 +67,7 @@ Here's the full list of options:
 - `MonadLatexSvg`
 - `MonadWriteFile` (deprecated; try using `MonadCache` instead)
 
-`checkSyntax` does not support any of type classes from `autotool-capabilities`.
+`checkSyntax` does not support any type classes from `autotool-capabilities`.
 
 
 ## What to Interpolate?
