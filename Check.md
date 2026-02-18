@@ -57,7 +57,7 @@ It also returns a score, which may contribute to the final grade (again, dependi
 
 You may add more constraints on `m`, just as explained in [TaskData](TaskData#additional-type-constraints).
 
-Both functions can add `Alternative` and `M̀onad` constraints (required for [some output-blocks functions](https://github.com/fmidue/output-blocks/blob/main/output-blocks/src/Control/OutputCapable/Blocks.hs#L449-L471)).
+Both functions can add `Alternative` and `Monad` constraints (required for [some output-blocks functions](https://github.com/fmidue/output-blocks/blob/main/output-blocks/src/Control/OutputCapable/Blocks.hs#L449-L471)).
 
 These constraints are additionally available for `checkSemantics`:
 
