@@ -25,6 +25,7 @@ Here's the full list of options:
 - `MonadGraphviz`
 - `MonadCache`
 - `MonadLatexSvg`
+- `MonadPlantUml`
 - `MonadWriteFile` (deprecated; try using `MonadCache` instead)
 
 ### Example
