@@ -67,6 +67,7 @@ These constraints are additionally available for `checkSemantics`:
 - `MonadLatexSvg`
 - `MonadPlantUml`
 - `MonadWriteFile` (deprecated; try using `MonadCache` instead)
+- `MonadThrow`
 
 `checkSyntax` does not support any type classes from `autotool-capabilities`.
 
