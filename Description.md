@@ -27,6 +27,7 @@ Here's the full list of options:
 - `MonadLatexSvg`
 - `MonadPlantUml`
 - `MonadWriteFile` (deprecated; try using `MonadCache` instead)
+- `MonadThrow` (from `exceptions`)
 
 ### Example
 
