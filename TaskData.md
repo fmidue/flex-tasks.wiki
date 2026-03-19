@@ -1,5 +1,5 @@
 
-The `TaskData` module defines how an individual task instance is created for each student, based on a pseudorandom seed.
+The `TaskData` module defines how an individual task instance is created for each student, possibly based on a pseudorandom seed.
 Its required interface is the `getTask` definition,
 which generates a unique task setup.
 
@@ -9,7 +9,7 @@ which generates a unique task setup.
 The mandatory function has the following type signature:
 
 ```haskell
-getTask :: MonadRandom m => m (
+getTask :: Monad m => m (
   TaskData,             -- defined in Global
   String,               -- the Check module
   Rendered Widget       -- the input form
@@ -20,7 +20,8 @@ getTask :: MonadRandom m => m (
 
 The `TaskData` value captures what makes each task instance unique.
 For example, a randomly generated formula in a logic task.
-Both the task description and feedback functions will later use this value to construct individualized output for each student.
+Both the task description and feedback functions may later use this value to construct individualized output for each student.
+If all students are supposed to get the same task, then a non-randomized `TaskData` value can be used instead.
 
 > ⚠️ All components of the `TaskData` type need to derive `Data`
 > from [Data.Data](https://hackage.haskell.org/package/base-4.21.0.0/docs/Data-Data.html#t:Data) (see linked section for instructions).
@@ -49,9 +50,10 @@ The `Rendered Widget` type contains information on POST parameters and the form'
 
 ## Writing the Generator
 
-Flex-Tasks applies a [`MonadRandom`](https://hackage.haskell.org/package/MonadRandom) constraint to the generating data type.
-This keeps the interface compatible with a wider range of generation processes than if a specific type were used.
-The `MonadRandom` class has a minimal interface and the library provides few convenience functions.
+Flex-Tasks can apply a [`MonadRandom`](https://hackage.haskell.org/package/MonadRandom) constraint to the generating data type.
+This keeps the interface compatible with a wide range of generation processes.
+The `Monad` constraint of the type signature can be replaced directly with `MonadRandom`.
+`MonadRandom` has a minimal interface and the library provides few convenience functions.
 It is fine to use directly if you only need random numbers or to select an element from a list, for example:
 
 ```haskell
@@ -118,7 +120,7 @@ withConstraint = do
   ...
 ```
 
-Here is a full list of extra constraints you can use on the generator:
+Here is a full list of extra constraints you can use on the generator, besides `MonadRandom`:
 
 #### From `autotool-capabilities`
 
