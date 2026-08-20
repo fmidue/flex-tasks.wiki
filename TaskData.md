@@ -34,7 +34,7 @@ Including the `Check` module here might seem surprising.
 After all, both feedback functions already receive the `TaskData` value.
 So why is it part of the generation context too?
 
-As mentioned in earlier pages, `Check` is stored as a String first, and this allows you to interpolate values directly into the code.
+As mentioned in earlier pages, `Check` is stored as a String first.
 This allows components of the `TaskData` value to be interpolated directly into the code,
 something that wouldn't be possible otherwise.
 This is optional, as some tasks may not have to make use of this feature.
