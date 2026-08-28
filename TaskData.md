@@ -143,7 +143,7 @@ This function has the following type signature:
 formify
   :: Formify a       -- type class for turning a type into a form
   => Maybe a         -- Optional default value to initially display
-  -> [[FieldInfo]]   -- How to structure the form components
+  -> CompleteForm a  -- How to structure the form components
   -> Rendered Widget -- Type representing a constructed form
 ```
 
@@ -151,8 +151,8 @@ Let's unpack the unfamiliar types here:
 
 - Types instancing `Formify` can be turned into forms.
     All basic types are already instances of this class.
-- `FieldInfo` is a Flex-Tasks data type carrying information about what kind of form should be rendered.
-    A nested list is used here to also convey positioning information, i.e. how to lay out the form components.
+- `CompleteForm` is a Flex-Tasks data type carrying information about what kind of form should be rendered.
+    The value conveys positioning information, i.e. how to lay out the form components, as well as the types involved.
 - `Widget` is a representation of an input form.
 - `Rendered` is another Flex-Tasks data type.
     It is the context input forms are composed in.
@@ -162,28 +162,27 @@ Let's unpack the unfamiliar types here:
 ```haskell
 formify
   (Nothing :: Maybe Integer)
-  [[single "Input an Integer here!"]]
+  $ basic "Input an Integer here!"
 ```
 
 This would render the following form in Autotool:
 
 ![Result of the above](images/input_example.png "Rendered form")
 
-As you can see, `FormInfo` is given via *builder functions* like `single`.
+As you can see, `CompleteForm` is given via *builder functions* like `basic`.
 You’ll find many more in the [Flex-Tasks code documentation](https://fmidue.github.io/flex-tasks/).
 Note that the inline type signature for Nothing is required, otherwise the compiler can’t infer which type should be turned into a form.
 
 ### Laying Out Form Components
 
-The second parameter of `formify` controls layout: each inner list defines a row of inputs, with fields placed side by side.
-Rows stack vertically in order from top to bottom.
+The second parameter of `formify` also controls layout: You can compose pieces horizontally with `>|` and vertically with `>-`. You can also use the non-infix synonyms `beside` and `above`.
 
 This
 
 ```haskell
 formify
   (Just (1,0))
-  [[single "Product"], [single "Sum"]]
+  $ basic "Product" >- basic "Sum"
 ```
 
 would render as two inputs, one below the other:
@@ -195,7 +194,7 @@ While this
 ```haskell
 formify
   (Just (1,0))
-  [[single "Product", single "Sum"]]
+  $ basic "Product" >| basic "Sum"
 ```
 
 would instead render as two inputs next to each other:
@@ -214,7 +213,7 @@ We can combine what we learned in the previous sections to write the final gener
 getTask :: MonadRandom m => m (TaskData, String, Rendered Widget)
 getTask = do
   taskData <- fromGen taskDataGen
-  let myForm = formify (Nothing :: Maybe (Int,Int)) [[single "Product", single "Sum"]]
+  let myForm = formify (Nothing :: Maybe (Int,Int)) $ basic "Product" >| basic "Sum"
   pure (taskData, check, myForm)
 
 
