@@ -78,10 +78,10 @@ getTask = fromGen $ do
     intInRange = chooseInt (1,6)
 
 
-fieldNames :: [[FieldInfo]]
-fieldNames = [[fromLabel Product], [fromLabel Sum]]
+fieldNames :: CompleteForm Submission
+fieldNames = fromLabel Product >| fromLabel Sum
   where
-    fromLabel = single. fieldSettingsLabel
+    fromLabel = basic . fieldSettingsLabel
 
 
 form :: Rendered Widget
